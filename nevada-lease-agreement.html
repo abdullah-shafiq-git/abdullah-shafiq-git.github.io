@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2027 Nevada Residential Lease Agreement Generator (PDF)</title>
+<meta name="description" content="Free 2027 Nevada residential lease agreement generator with live preview and PDF download. Uses general lease terms; verify Nevada rules before signing.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/nevada-lease-agreement.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free 2027 Nevada Residential Lease Agreement Generator (PDF)">
+<meta property="og:description" content="Free 2027 Nevada residential lease agreement generator with live preview and PDF download. Uses general lease terms; verify Nevada rules before signing.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/nevada-lease-agreement.html">
+<meta name="theme-color" content="#111111">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@type":"WebApplication","name":"Nevada Residential Lease Agreement Generator 2027","url":"https://YOUR-DOMAIN.com/nevada-lease-agreement.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate a Nevada residential lease agreement and save it as a PDF."}</script>
+</head>
+<body data-state="nevada">
+<a class="skip" href="#generator">Skip to the generator</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Lease Agreement Generator 2027</a>
+<nav aria-label="Popular states"><a href="texas-lease-agreement.html">Texas</a><a href="california-lease-agreement.html">California</a><a href="florida-lease-agreement.html">Florida</a><a href="new-york-lease-agreement.html">New York</a><a href="illinois-lease-agreement.html">Illinois</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><h1>Free 2027 Nevada Residential Lease Agreement Generator (PDF)</h1><p>Fill in the form and your Nevada lease builds on the right. Print a free watermarked draft or unlock the clean final PDF.</p></div>
+<section class="layout" id="generator" aria-label="Lease agreement generator">
+<form class="form-panel" id="leaseForm" autocomplete="off" novalidate>
+<h2>Lease details</h2>
+<label for="state">State <span class="req" aria-hidden="true">*</span><select id="state" required></select></label>
+<a id="changeState" href="index.html#states" hidden class="hint">Need a different state? Choose one here.</a>
+<div id="stateBadge" class="badge-panel" aria-live="polite"></div>
+<fieldset><legend>Parties</legend>
+<label for="landlord">Landlord full name <span class="req" aria-hidden="true">*</span><input id="landlord" required placeholder="Jane A. Landlord"></label>
+<label for="landlordAddr">Landlord address <span class="req" aria-hidden="true">*</span><input id="landlordAddr" required placeholder="100 Main St, City, ST 00000"></label>
+<label for="tenants">Tenant full name(s) <span class="req" aria-hidden="true">*</span><input id="tenants" required placeholder="John Tenant and Mary Tenant"></label>
+</fieldset>
+<fieldset><legend>Property</legend>
+<label for="property">Rental property address <span class="req" aria-hidden="true">*</span><input id="property" required placeholder="200 Oak Ave, Unit 2, City, ST 00000"></label>
+<label for="yearBuilt">Year built<input id="yearBuilt" type="number" min="1700" max="2027" inputmode="numeric" placeholder="1985"></label>
+<p class="lead-note" id="leadNote" hidden><span class="check">&#10003;</span> Built before 1978: the federal lead-based paint disclosure was added to the lease.</p>
+</fieldset>
+<fieldset><legend>Term and money</legend>
+<div class="row">
+<label for="start">Lease start <span class="req" aria-hidden="true">*</span><input id="start" type="date" required></label>
+<label for="end">Lease end <span class="req" aria-hidden="true">*</span><input id="end" type="date" required></label>
+</div>
+<div class="row">
+<label for="rent">Monthly rent ($) <span class="req" aria-hidden="true">*</span><input id="rent" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="1500"></label>
+<label for="dueDay">Rent due day<input id="dueDay" type="number" min="1" max="31" inputmode="numeric" value="1"></label>
+</div>
+<div class="row">
+<label for="lateFee">Late fee ($)<input id="lateFee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="75"></label>
+<label for="deposit">Security deposit ($)<input id="deposit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1500"></label>
+</div>
+</fieldset>
+<fieldset><legend>Pets and utilities</legend>
+<label for="pets">Pet policy<select id="pets"><option value="none">No pets</option><option value="approved">Pets with written approval</option><option value="allowed">Pets allowed</option></select></label>
+<label for="petNotes">Pet terms (optional)<input id="petNotes" placeholder="Max 2 pets, $300 pet deposit"></label>
+<label for="utilities">Utilities responsibility<select id="utilities"><option>Tenant pays all utilities and services, including electricity, gas, water, sewer, trash, internet, and cable.</option><option>Landlord pays water, sewer, and trash. Tenant pays all other utilities and services.</option><option>Landlord pays all utilities except internet and cable, which Tenant pays.</option></select></label>
+</fieldset>
+<div class="actions no-print">
+<button type="button" class="btn btn-olive" id="draftBtn">Download Free Draft (Watermarked PDF)</button>
+<button type="button" class="btn btn-red" id="unlockBtn">Unlock Clean Final PDF ($9)</button>
+<p class="hint">In the print window, choose &ldquo;Save as PDF&rdquo; as the destination.</p>
+</div>
+</form>
+<div class="preview-card" id="preview" aria-label="Live lease preview"><article class="lease" id="leasePreview"></article></div>
+</section>
+<div class="wm" aria-hidden="true">DRAFT — PREVIEW ONLY</div>
+<dialog id="unlockModal" aria-labelledby="mTitle">
+<h2 id="mTitle">Unlock the clean final PDF</h2>
+<p>One payment of $9 removes the watermark from every lease you print on this device.</p>
+<a class="btn btn-red" id="checkoutLink" href="#" target="_blank" rel="noopener">Buy unlock code ($9)</a>
+<label for="unlockCode">Already have a code?<input id="unlockCode" autocomplete="off" spellcheck="false" placeholder="Enter your unlock code"></label>
+<p class="msg" id="unlockMsg" role="status" aria-live="polite"></p>
+<div class="modal-actions"><button type="button" class="btn btn-olive" id="redeemBtn">Unlock and print</button><button type="button" class="btn btn-ghost" id="closeModal">Close</button></div>
+</dialog>
+<article class="guide">
+<h2>Nevada landlord-tenant guide for 2027</h2>
+<p>This Nevada generator currently uses general residential lease terms. Nevada-specific deposit limits, notice periods, late fee caps and required disclosures are being added. Before you sign, check Nevada's landlord-tenant statutes or ask a licensed attorney. <span class="updated">Last updated December 20, 2026.</span></p>
+<h3>What your generated lease covers</h3><ul><li>Parties, property, term, rent, late fees and security deposit</li><li>Utilities, pets, use of the property, maintenance and landlord entry</li><li>Default and notice, insurance, governing law and signatures</li></ul>
+<h3>Federal lead-based paint disclosure</h3><p>Enter the year the home was built. For any home built before 1978, the lease adds the federal lead-based paint disclosure that applies in every state.</p>
+<p>Also see: <a href="texas-lease-agreement.html">Texas lease agreement</a>, <a href="california-lease-agreement.html">California lease agreement</a>, <a href="florida-lease-agreement.html">Florida lease agreement</a>, <a href="new-york-lease-agreement.html">New York lease agreement</a>, or <a href="index.html">all 50 states</a>.</p></article>
+</main>
+<footer class="site-footer"><div class="wrap"><p class="disclaimer">Disclaimer: We are not a law firm and do not provide legal advice. These templates are provided for informational and document-formatting purposes only. Consult a licensed attorney in your state for legal advice.</p>
+<nav class="foot-nav" aria-label="Site pages"><a href="index.html">All 50 states</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a></nav>
+<p>&copy; 2027 Lease Agreement Generator 2027</p></div></footer>
+<script src="states-data.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>
