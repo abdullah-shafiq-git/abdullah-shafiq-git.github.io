@@ -1,13 +1,12 @@
-/* generator.js — live lease builder + freemium print-to-PDF engine. Requires states-data.js */
+/* generator.js â€” live lease builder + freemium print-to-PDF engine. Requires states-data.js */
 (function () {
   "use strict";
 
   /* ---- Configuration ---- */
-  var CHECKOUT_URL = "https://chabdullah1.gumroad.com/l/lease-unlock"; // set to your Gumroad / payment link
+  var CHECKOUT_URL = "https://chabdullah1.gumroad.com/l/lease-unlock";
   // SHA-256 hashes of valid unlock codes (uppercase). Generate with: echo -n "CODE" | sha256sum
-  var UNLOCK_CODE_HASHES = ["abcd8218fe3c23bce76ecc32c475970d12c1390d269a1f97af9e5db7baad14fb"];
-  try { localStorage.removeItem("lease2027-unlocked"); } catch (e) {}
-  var STORE_KEY = "lease2027-unlocked-v2";
+  var UNLOCK_CODE_HASHES = ["77bfa594e91aa2dffe99ac5a2eb9c181da757db04edfc9d4eb4bdb212074213f"];
+  try { localStorage.removeItem("lease2027-unlocked"); } catch (e) {} var STORE_KEY = "lease2027-unlocked-v2";
 
   var $ = function (id) { return document.getElementById(id); };
   var unlocked = false;
@@ -127,8 +126,7 @@
     $("unlockBtn").textContent = unlocked ? "Print Clean Final PDF" : "Unlock Clean Final PDF ($9)";
   }
 
-  function printPdf(draft) {
-    if (!draft && !unlocked) { draft = true; }
+  function printPdf(draft) { if (!draft && !unlocked) { draft = true; }
     var s = stateInfo($("state").value), oldTitle = document.title;
     document.title = s.name.replace(/ /g, "-") + "-Residential-Lease-Agreement-2027" + (draft ? "-DRAFT" : "");
     document.body.classList.toggle("draft", draft);
@@ -176,19 +174,13 @@
     $("redeemBtn").addEventListener("click", function () {
       var code = $("unlockCode").value.trim(), msg = $("unlockMsg");
       if (!code) { msg.className = "msg err"; msg.textContent = "Enter the unlock code from your purchase receipt."; return; }
-      msg.className = "msg";
-      msg.textContent = "Checking with Gumroad...";
+      msg.className = "msg"; msg.textContent = "Checking with Gumroad...";
       window.verifyLeaseLicenseKey(code).then(function (result) {
-        if (!result.ok) {
-          msg.className = "msg err";
-          msg.textContent = result.error;
-          return;
-        }
+        if (!result.ok) { msg.className = "msg err"; msg.textContent = result.error; return; }
         unlocked = true;
         try { localStorage.setItem(STORE_KEY, "1"); } catch (e) {}
-        msg.className = "msg ok";
-        msg.textContent = "Unlocked.";
-        render();
+        msg.className = "msg ok"; msg.textContent = "Unlocked. Opening the clean PDF.";
+        updateButtons(); render();
         $("unlockModal").close();
         printPdf(false);
       });
