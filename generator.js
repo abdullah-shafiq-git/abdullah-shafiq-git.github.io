@@ -3,9 +3,9 @@
   "use strict";
 
   /* ---- Configuration ---- */
-  var CHECKOUT_URL = "https://YOUR-STORE.gumroad.com/l/lease-2027"; // set to your Gumroad / payment link
+  var CHECKOUT_URL = "https://chabdullah1.gumroad.com/l/lease-unlock"; // set to your Gumroad / payment link
   // SHA-256 hashes of valid unlock codes (uppercase). Generate with: echo -n "CODE" | sha256sum
-  var UNLOCK_CODE_HASHES = ["abcd8218fe3c23bce76ecc32c475970d12c1390d269a1f97af9e5db7baad14fb"];
+  var UNLOCK_CODE_HASHES = ["77bfa594e91aa2dffe99ac5a2eb9c181da757db04edfc9d4eb4bdb212074213f"];
   var STORE_KEY = "lease2027-unlocked";
 
   var $ = function (id) { return document.getElementById(id); };
