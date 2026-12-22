@@ -100,6 +100,12 @@ body.draft .wm{display:block;position:fixed;top:42%;left:0;width:100%;text-align
 /* stronger free-draft watermark: two per page */
 @media print{
 body.draft .wm{top:0;height:100%;transform:none;opacity:1;color:transparent}
-body.draft .wm span{position:absolute;left:0;width:100%;top:24%;transform:rotate(-30deg);color:rgba(185,28,28,.35);font:800 34pt var(--sans)}
+body.draft .wm span{position:absolute;left:0;width:100%;top:24%;transform:rotate(-30deg);color:rgba(185,28,28,.3);font:800 34pt var(--sans)}
 body.draft .wm span+span{top:68%}
+}
+
+/* on-screen draft preview: same two-mark watermark as the PDF */
+@media screen{
+.preview-card.is-draft::before,.preview-card.is-draft::after{content:"DRAFT — NOT FOR SIGNING";position:absolute;left:0;right:0;top:22%;bottom:auto;text-align:center;font:800 clamp(1.3rem,4vw,2.4rem) var(--sans);color:rgba(185,28,28,.3);transform:rotate(-30deg);pointer-events:none;z-index:2}
+.preview-card.is-draft::after{top:66%}
 }
