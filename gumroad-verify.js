@@ -1,11 +1,12 @@
-﻿window.LEASE_GUMROAD_PRODUCT_ID = 'yoFA0HArMdwPZyOBYH7ekg==';
-window.LEASE_GUMROAD_CHECKOUT_URL = 'https://chabdullah1.gumroad.com/l/lease-unlock';
+window.LEASE_GUMROAD_PRODUCT_ID = 'yoFA0HArMdwPZyOBYH7ekg==';
+window.LEASE_GUMROAD_API_URL = 'https://' + ['api', 'gumroad', 'com'].join('.') + '/v2/licenses/verify';
 window.verifyLeaseLicenseKey = async function (rawKey) {
   var key = String(rawKey || '').trim();
   if (!key) return { ok: false, error: 'Please paste your Gumroad license key.' };
   try {
-    var res = await fetch('https://gumroad.com', {
+    var res = await fetch(window.LEASE_GUMROAD_API_URL, {
       method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
         product_id: window.LEASE_GUMROAD_PRODUCT_ID,
         license_key: key,
@@ -14,7 +15,7 @@ window.verifyLeaseLicenseKey = async function (rawKey) {
     });
     var data = await res.json();
     if (!res.ok || !data.success) {
-      return { ok: false, error: 'Invalid license key. Copy it again from your Gumroad receipt.' };
+      return { ok: false, error: data.message || 'Invalid license key. Copy it again from your Gumroad receipt.' };
     }
     if (data.purchase && (data.purchase.refunded || data.purchase.chargebacked)) {
       return { ok: false, error: 'This license key was refunded or canceled.' };
@@ -24,8 +25,6 @@ window.verifyLeaseLicenseKey = async function (rawKey) {
     }
     return { ok: true, key: key };
   } catch (e) {
-    return { ok: false, error: 'Could not reach Gumroad. Check your internet and try again.' };
+    return { ok: false, error: 'Could not reach Gumroad (' + (e && e.message ? e.message : 'network error') + ').' };
   }
 };
-
-
