@@ -3,8 +3,8 @@
 const fs = require("fs"), vm = require("vm"), path = require("path");
 
 /* ---- Settings: edit these two lines, then run node build.js ---- */
-const SITE_URL = "https://YOUR-DOMAIN.com";
-const CONTACT_EMAIL = "contact@YOUR-DOMAIN.com";
+const SITE_URL = "https://abdullah-shafiq-git.github.io";
+const CONTACT_EMAIL = "chabdullah0703@gmail.com";
 const SITE_NAME = "Lease Agreement Generator 2027";
 const UPDATED = "2026-12-20", UPDATED_TXT = "December 20, 2026";
 
@@ -20,7 +20,7 @@ const STATES = vm.runInContext("STATES", ctx), ALL = vm.runInContext("ALL_STATES
 const tx = rd("texas-lease-agreement.html");
 const HEADER = tx.match(/<a class="skip"[\s\S]*?<\/header>/)[0];
 const TOOL = tx.match(/<section class="layout"[\s\S]*?<\/dialog>/)[0];
-const SCRIPTS = '<script src="states-data.js"></script>\n<script src="generator.js"></script>';
+const SCRIPTS = '<script src="states-data.js"></script>\n<script src="generator.js?v=2"></script>';
 const DISC = "Disclaimer: We are not a law firm and do not provide legal advice. These templates are provided for informational and document-formatting purposes only. Consult a licensed attorney in your state for legal advice.";
 const FOOTER = `<footer class="site-footer"><div class="wrap"><p class="disclaimer">${DISC}</p>
 <nav class="foot-nav" aria-label="Site pages"><a href="index.html">All 50 states</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a></nav>
@@ -109,18 +109,18 @@ const PAGES = [
 <h2>Your data stays with you</h2><p>Everything you type is processed in your browser. We do not receive or store your lease details. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
 <h2>Accuracy and updates</h2><p>Landlord-tenant law changes often. We list the statute behind each rule where we can, and we update state pages as laws change. Full rules are published for Texas, California, Florida, New York and Illinois, and more states are being added. Spotted something out of date? Please <a href="contact.html">tell us</a>.</p>
 <p>We are not a law firm and do not give legal advice. Read our <a href="disclaimer.html">Disclaimer</a>.</p>` },
-  { file: "contact.html", title: "Contact Us | Lease Agreement Generator 2027", desc: "Contact us about corrections to state lease rules, unlock code help, or general questions.",
+  { file: "contact.html", title: "Contact Us | Lease Agreement Generator 2027", desc: "Contact us about corrections to state lease rules, license key help, or general questions.",
     body: `<h1>Contact us</h1>${upd}
 <p>Email us at ${mail}. We read every message and reply as soon as we can.</p>
-<h2>Good reasons to write</h2><ul><li><strong>Unlock code help:</strong> include the email or receipt number from your purchase.</li><li><strong>Corrections:</strong> tell us the state, the rule, and a link to the statute or official source.</li><li><strong>Requests:</strong> suggest a state or a clause you would like to see.</li></ul>
+<h2>Good reasons to write</h2><ul><li><strong>License key help:</strong> include the email or receipt number from your purchase.</li><li><strong>Corrections:</strong> tell us the state, the rule, and a link to the statute or official source.</li><li><strong>Requests:</strong> suggest a state or a clause you would like to see.</li></ul>
 <p>We cannot give legal advice or review your lease. For legal questions, contact a licensed attorney in your state.</p>` },
   { file: "privacy-policy.html", title: "Privacy Policy | Lease Agreement Generator 2027", desc: "How this site handles your information: lease details stay in your browser, no cookies, and what third parties may see.",
     body: `<h1>Privacy Policy</h1>${upd}
 <p>This policy explains what information ${SITE_NAME} (&ldquo;we&rdquo;, &ldquo;the site&rdquo;) handles when you use it.</p>
 <h2>Lease details you enter</h2><p>The names, addresses, dates and amounts you type into the generator are processed only in your browser to build and print your lease. We have no server that receives them, and we do not store or sell them.</p>
-<h2>Browser storage</h2><p>After you unlock the clean PDF, your browser saves a small flag in local storage so you do not have to enter your code again. You can clear it any time by clearing site data in your browser.</p>
+<h2>Browser storage</h2><p>After you unlock the clean PDF, your browser saves a small flag in local storage so you do not have to enter your license key again. You can clear it any time by clearing site data in your browser.</p>
 <h2>Cookies and analytics</h2><p>The site does not set cookies of its own. If we add analytics or advertising in the future, we will update this page and describe the cookies they use.</p>
-<h2>Payments</h2><p>The unlock code is sold through a third-party checkout provider. Payment details are handled by that provider and never reach us. Their privacy policy applies to your purchase.</p>
+<h2>Payments</h2><p>The license key is sold through a third-party checkout provider. Payment details are handled by that provider and never reach us. Their privacy policy applies to your purchase.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages. Like most hosts, GitHub may log technical data such as IP address and browser type when you visit.</p>
 <h2>Emails you send us</h2><p>If you contact us, we use your email address and message only to reply and to improve the site.</p>
 <h2>Children</h2><p>The site is meant for adults and is not directed to children under 13.</p>
@@ -131,7 +131,7 @@ const PAGES = [
 <p>By using ${SITE_NAME} you agree to these terms.</p>
 <h2>Informational use only</h2><p>The site provides document-formatting tools and general information. It is not legal advice, and using it does not create an attorney-client relationship. We are not a law firm.</p>
 <h2>Your responsibility</h2><p>You are responsible for the accuracy of what you enter, for checking that your lease follows the laws that apply to you (including local ordinances), and for having it reviewed by a licensed attorney when needed.</p>
-<h2>Purchases</h2><p>The unlock code removes the watermark from PDFs you create. It is a digital product delivered by our checkout provider. Refund requests are handled case by case; write to ${mail} with your receipt. Codes may not be shared or resold.</p>
+<h2>Purchases</h2><p>The license key removes the watermark from PDFs you create. It is a digital product delivered by our checkout provider. Refund requests are handled case by case; write to ${mail} with your receipt. Keys may not be shared or resold.</p>
 <h2>Ownership</h2><p>The site design, code and text belong to us. Leases you generate are yours to use for your own rentals.</p>
 <h2>No warranty</h2><p>The site and templates are provided &ldquo;as is&rdquo; without warranties of any kind. State laws change, and we do not promise that every rule is complete or current.</p>
 <h2>Limit of liability</h2><p>To the fullest extent the law allows, we are not liable for losses arising from your use of the site or any lease created with it.</p>

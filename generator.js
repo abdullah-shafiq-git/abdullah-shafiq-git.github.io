@@ -1,12 +1,11 @@
-/* generator.js â€” live lease builder + freemium print-to-PDF engine. Requires states-data.js */
+/* generator.js — live lease builder + freemium print-to-PDF engine. Requires states-data.js */
 (function () {
   "use strict";
 
   /* ---- Configuration ---- */
   var CHECKOUT_URL = "https://chabdullah1.gumroad.com/l/lease-unlock";
-  // SHA-256 hashes of valid unlock codes (uppercase). Generate with: echo -n "CODE" | sha256sum
-  var UNLOCK_CODE_HASHES = ["77bfa594e91aa2dffe99ac5a2eb9c181da757db04edfc9d4eb4bdb212074213f"];
-  try { localStorage.removeItem("lease2027-unlocked"); } catch (e) {} var STORE_KEY = "lease2027-unlocked-v2";
+  var PRODUCT_ID = "yoFA0HArMdwPZyOBYH7ekg==";
+  var STORE_KEY = "lease2027-license-ok"; // new key: old test unlocks are ignored
 
   var $ = function (id) { return document.getElementById(id); };
   var unlocked = false;
@@ -120,30 +119,34 @@
     var yr = parseInt(v.yearBuilt, 10);
     $("leadNote").hidden = !(yr > 0 && yr < 1978);
     $("preview").classList.toggle("is-draft", !unlocked);
+    document.body.classList.toggle("draft", !unlocked);
   }
 
   function updateButtons() {
     $("unlockBtn").textContent = unlocked ? "Print Clean Final PDF" : "Unlock Clean Final PDF ($9)";
   }
 
-  function printPdf(draft) { if (!draft && !unlocked) { draft = true; }
+  function printPdf(draft) {
     var s = stateInfo($("state").value), oldTitle = document.title;
     document.title = s.name.replace(/ /g, "-") + "-Residential-Lease-Agreement-2027" + (draft ? "-DRAFT" : "");
     document.body.classList.toggle("draft", draft);
     var done = function () {
       document.title = oldTitle;
-      document.body.classList.remove("draft");
       window.removeEventListener("afterprint", done);
     };
     window.addEventListener("afterprint", done);
     window.print();
   }
 
-  function sha256(text) {
-    if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("no-crypto"));
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-    });
+  // Asks Gumroad whether this license key belongs to our product and is still paid.
+  function verifyLicense(key) {
+    var body = new URLSearchParams({ product_id: PRODUCT_ID, license_key: key, increment_uses_count: "false" });
+    return fetch("https://api.gumroad.com/v2/licenses/verify", { method: "POST", body: body })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var p = data.purchase || {};
+        return data.success === true && !p.refunded && !p.chargebacked && !p.disputed;
+      });
   }
 
   function init() {
@@ -162,10 +165,11 @@
     sel.addEventListener("change", function () { renderBadge(sel.value); render(); });
     $("leaseForm").addEventListener("submit", function (e) { e.preventDefault(); });
 
-    $("draftBtn").addEventListener("click", function () { render(); printPdf(!unlocked); });
+    $("draftBtn").addEventListener("click", function () { render(); printPdf(true); });
     $("unlockBtn").addEventListener("click", function () {
       if (unlocked) { render(); printPdf(false); return; }
       $("unlockMsg").textContent = ""; $("unlockMsg").className = "msg";
+      window.open(CHECKOUT_URL, "_blank", "noopener");
       $("unlockModal").showModal();
       $("unlockCode").focus();
     });
@@ -173,16 +177,20 @@
     $("closeModal").addEventListener("click", function () { $("unlockModal").close(); });
     $("redeemBtn").addEventListener("click", function () {
       var code = $("unlockCode").value.trim(), msg = $("unlockMsg");
-      if (!code) { msg.className = "msg err"; msg.textContent = "Enter the unlock code from your purchase receipt."; return; }
-      msg.className = "msg"; msg.textContent = "Checking with Gumroad...";
-      window.verifyLeaseLicenseKey(code).then(function (result) {
-        if (!result.ok) { msg.className = "msg err"; msg.textContent = result.error; return; }
+      if (!code) { msg.className = "msg err"; msg.textContent = "Enter the license key from your Gumroad receipt."; return; }
+      msg.className = "msg"; msg.textContent = "Checking your key...";
+      verifyLicense(code).then(function (valid) {
+        if (!valid) {
+          msg.className = "msg err"; msg.textContent = "That license key is not valid. Check your receipt and try again."; return;
+        }
         unlocked = true;
         try { localStorage.setItem(STORE_KEY, "1"); } catch (e) {}
         msg.className = "msg ok"; msg.textContent = "Unlocked. Opening the clean PDF.";
         updateButtons(); render();
         $("unlockModal").close();
         printPdf(false);
+      }).catch(function () {
+        msg.className = "msg err"; msg.textContent = "Could not reach Gumroad. Check your internet and try again.";
       });
     });
 
