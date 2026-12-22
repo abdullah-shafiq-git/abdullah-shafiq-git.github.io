@@ -14,7 +14,7 @@ window.verifyLeaseLicenseKey = async function (rawKey) {
     });
     var data = await res.json();
     if (!res.ok || !data.success) {
-      return { ok: false, error: 'Invalid license key. Copy it from your Gumroad receipt.' };
+      return { ok: false, error: 'Invalid license key. Copy it again from your Gumroad receipt.' };
     }
     if (data.purchase && (data.purchase.refunded || data.purchase.chargebacked)) {
       return { ok: false, error: 'This license key was refunded or canceled.' };
