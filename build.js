@@ -20,7 +20,7 @@ const STATES = vm.runInContext("STATES", ctx), ALL = vm.runInContext("ALL_STATES
 const tx = rd("texas-lease-agreement.html");
 const HEADER = tx.match(/<a class="skip"[\s\S]*?<\/header>/)[0];
 const TOOL = tx.match(/<section class="layout"[\s\S]*?<\/dialog>/)[0];
-const SCRIPTS = '<script src="states-data.js"></script>\n<script src="generator.js?v=2"></script>';
+const SCRIPTS = '<script src="states-data.js"></script>\n<script src="generator.js?v=3"></script>';
 const DISC = "Disclaimer: We are not a law firm and do not provide legal advice. These templates are provided for informational and document-formatting purposes only. Consult a licensed attorney in your state for legal advice.";
 const FOOTER = `<footer class="site-footer"><div class="wrap"><p class="disclaimer">${DISC}</p>
 <nav class="foot-nav" aria-label="Site pages"><a href="index.html">All 50 states</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a></nav>
@@ -40,7 +40,7 @@ ${o.noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel=
 <meta property="og:description" content="${E(o.desc)}">
 <meta property="og:url" content="${SITE_URL}/${o.file}">
 <meta name="theme-color" content="#111111">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=5">
 ${o.ld ? '<script type="application/ld+json">' + JSON.stringify(o.ld).replace(/</g, "\\u003c") + "</script>\n" : ""}</head>`;
 }
 
