@@ -48,7 +48,7 @@ select:disabled{background:var(--olive-tint);color:var(--ink);opacity:1}
 .btn-ghost{background:#fff;color:var(--ink);border-color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
 /* preview */
 .preview-card{background:#fff;color:var(--ink);border:1px solid var(--line);padding:clamp(1rem,4vw,2.5rem);box-shadow:0 1px 0 var(--line);position:relative;overflow-x:auto}
-.preview-card.is-draft::after{content:"DRAFT ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â PREVIEW ONLY";position:absolute;inset:40% 0 auto;text-align:center;font:700 clamp(1.4rem,5vw,3rem) var(--sans);color:rgba(185,28,28,.12);transform:rotate(-24deg);pointer-events:none}
+.preview-card.is-draft::after{content:"DRAFT ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â PREVIEW ONLY";position:absolute;inset:40% 0 auto;text-align:center;font:700 clamp(1.4rem,5vw,3rem) var(--sans);color:rgba(185,28,28,.12);transform:rotate(-24deg);pointer-events:none}
 .lease{font:11pt/1.5 var(--serif);color:#111}
 .lease-title{font:700 20pt var(--serif);text-align:center;margin:0;text-transform:none}
 .lease-sub{text-align:center;margin:.2rem 0 1.2rem;padding-bottom:.8rem;border-bottom:2px solid var(--olive)}
@@ -104,7 +104,7 @@ body.draft .wm{display:block;position:fixed;top:42%;left:0;width:100%;text-align
 }
 .preview-card.is-draft #leasePreview,
 body.draft #leasePreview {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='360' height='260'><text x='180' y='130' text-anchor='middle' dominant-baseline='middle' transform='rotate(-30 180 130)' fill='rgba(185,28,28,0.28)' font-family='Arial,sans-serif' font-size='26' font-weight='800'>DRAFT - PREVIEW ONLY</text></svg>") !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='130' text-anchor='middle' dominant-baseline='middle' transform='rotate(-30 180 130)' fill='rgba(185,28,28,0.28)' font-family='Arial,sans-serif' font-size='26' font-weight='800'>DRAFT - PREVIEW ONLY</text></svg>") !important;
   background-repeat: repeat !important;
   background-position: center top !important;
   -webkit-print-color-adjust: exact !important;
@@ -118,7 +118,7 @@ body.draft #leasePreview {
   body.draft,
   body.draft #preview,
   body.draft #leasePreview {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='360' height='260'><text x='180' y='130' text-anchor='middle' dominant-baseline='middle' transform='rotate(-30 180 130)' fill='rgba(185,28,28,0.28)' font-family='Arial,sans-serif' font-size='26' font-weight='800'>DRAFT - PREVIEW ONLY</text></svg>") !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><text x='180' y='130' text-anchor='middle' dominant-baseline='middle' transform='rotate(-30 180 130)' fill='rgba(185,28,28,0.28)' font-family='Arial,sans-serif' font-size='26' font-weight='800'>DRAFT - PREVIEW ONLY</text></svg>") !important;
     background-repeat: repeat !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
