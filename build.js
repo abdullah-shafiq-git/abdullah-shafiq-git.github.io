@@ -40,7 +40,7 @@ ${o.noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel=
 <meta property="og:description" content="${E(o.desc)}">
 <meta property="og:url" content="${SITE_URL}/${o.file}">
 <meta name="theme-color" content="#111111">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=4">
 ${o.ld ? '<script type="application/ld+json">' + JSON.stringify(o.ld).replace(/</g, "\\u003c") + "</script>\n" : ""}</head>`;
 }
 

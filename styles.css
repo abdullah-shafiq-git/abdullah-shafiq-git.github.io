@@ -100,6 +100,6 @@ body.draft .wm{display:block;position:fixed;top:42%;left:0;width:100%;text-align
 /* stronger free-draft watermark: two per page */
 @media print{
 body.draft .wm{top:0;height:100%;transform:none;opacity:1;color:transparent}
-body.draft .wm span{position:absolute;left:0;width:100%;top:24%;transform:rotate(-30deg);color:rgba(185,28,28,.25);font:800 34pt var(--sans)}
+body.draft .wm span{position:absolute;left:0;width:100%;top:24%;transform:rotate(-30deg);color:rgba(185,28,28,.35);font:800 34pt var(--sans)}
 body.draft .wm span+span{top:68%}
 }
