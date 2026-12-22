@@ -6,7 +6,7 @@
   var CHECKOUT_URL = "https://chabdullah1.gumroad.com/l/lease-unlock"; // set to your Gumroad / payment link
   // SHA-256 hashes of valid unlock codes (uppercase). Generate with: echo -n "CODE" | sha256sum
   var UNLOCK_CODE_HASHES = ["abcd8218fe3c23bce76ecc32c475970d12c1390d269a1f97af9e5db7baad14fb"];
-  var STORE_KEY = "lease2027-unlocked";
+  try { localStorage.removeItem("lease2027-unlocked"); } catch (e) {}`n  var STORE_KEY = "lease2027-unlocked-v2";
 
   var $ = function (id) { return document.getElementById(id); };
   var unlocked = false;
@@ -126,7 +126,7 @@
     $("unlockBtn").textContent = unlocked ? "Print Clean Final PDF" : "Unlock Clean Final PDF ($9)";
   }
 
-  function printPdf(draft) {
+  function printPdf(draft) {`n    if (!draft && !unlocked) { draft = true; }
     var s = stateInfo($("state").value), oldTitle = document.title;
     document.title = s.name.replace(/ /g, "-") + "-Residential-Lease-Agreement-2027" + (draft ? "-DRAFT" : "");
     document.body.classList.toggle("draft", draft);
