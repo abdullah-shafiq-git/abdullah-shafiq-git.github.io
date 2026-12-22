@@ -27,3 +27,4 @@ window.verifyLeaseLicenseKey = async function (rawKey) {
     return { ok: false, error: 'Could not reach Gumroad. Check your internet and try again.' };
   }
 };
+
